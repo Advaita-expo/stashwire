@@ -30,6 +30,8 @@
                     <TextBlock FontSize="11.5" Foreground="{StaticResource Muted}"><Run Text="Powered by "/><Run Text="bagheeralabs"
                                FontWeight="SemiBold" Foreground="{StaticResource Accent}"/></TextBlock>
                 </Border>
+                <Button DockPanel.Dock="Bottom" Content="Add to Start menu" Margin="0,0,0,13" FontSize="12.5"
+                        Click="AddToStartMenu" ToolTip="Make this copy of Stashwire searchable in Windows Start."/>
                 <StackPanel>
                     <RadioButton x:Name="OrganizeNav" GroupName="Navigation" IsChecked="True" Style="{StaticResource Nav}"
                                  Checked="Navigate" AutomationProperties.Name="Organize">

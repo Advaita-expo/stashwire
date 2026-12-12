@@ -15,6 +15,8 @@ Stashwire organizes loose files on your Desktop or in any folder you choose. Sor
 3. Use your Desktop or choose another folder with **Browse**. Select a sorting method and click **Preview files**.
 4. Select the files you want to move and click **Organize**. Stashwire adds a numbered suffix when a destination name is already taken.
 
+If **Add to Start menu** is available in the sidebar, choose it to make the app searchable in Windows. The shortcut points to the folder you opened the app from. Run the action again after moving the app to a new folder.
+
 Stashwire scans the top level of the chosen folder. It skips existing subfolders, shortcuts, filesystem links, and hidden and system files.
 
 ## Sorting methods
