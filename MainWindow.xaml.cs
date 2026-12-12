@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.IO;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
@@ -57,6 +58,20 @@ public partial class MainWindow : Window
 
         if (dialog.ShowDialog(this) == true)
             SourcePath.Text = dialog.FolderName;
+    }
+
+    private void AddToStartMenu(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            string programsFolder = Environment.GetFolderPath(Environment.SpecialFolder.Programs);
+            StartMenuShortcut.Save(programsFolder, Environment.ProcessPath);
+            SetStatus("Start menu shortcut saved. Search Windows for Stashwire to open it.");
+        }
+        catch (Exception error) when (Organizer.IsFileError(error) || error is COMException)
+        {
+            SetStatus($"Could not add Stashwire to Start. {error.Message}", warning: true);
+        }
     }
 
     private void SourceChanged(object sender, TextChangedEventArgs e)
