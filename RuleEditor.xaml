@@ -1,0 +1,30 @@
+<Window x:Class="DeskSort.RuleEditor"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Filename rule" Width="448" SizeToContent="Height" ResizeMode="NoResize"
+        Style="{StaticResource {x:Type Window}}"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <Border Margin="16" Padding="18" Style="{StaticResource Card}">
+        <StackPanel>
+            <TextBlock x:Name="EditorTitle" Text="New filename rule" Style="{StaticResource SectionTitle}" FontSize="19"/>
+            <TextBlock Text="Match the full filename, including its extension. Letter case is ignored."
+                       Style="{StaticResource MutedText}" Margin="0,4,0,14"/>
+            <Label Content="_Match when the filename" Target="{Binding ElementName=MatchType}" Padding="0,0,0,5"/>
+            <ComboBox x:Name="MatchType" SelectedIndex="0" MinHeight="34">
+                <ComboBoxItem Content="Contains"/>
+                <ComboBoxItem Content="Starts with"/>
+                <ComboBoxItem Content="Ends with"/>
+                <ComboBoxItem Content="Is exactly"/>
+            </ComboBox>
+            <Label Content="Filename _text" Target="{Binding ElementName=Pattern}" Padding="0,12,0,5"/>
+            <TextBox x:Name="Pattern" MaxLength="255"/>
+            <Label Content="Destination _folder name" Target="{Binding ElementName=Folder}" Padding="0,12,0,5"/>
+            <TextBox x:Name="Folder" MaxLength="255"/>
+            <TextBlock x:Name="Validation" Foreground="{StaticResource Alert}" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,17,0,0">
+                <Button Content="Cancel" IsCancel="True" Margin="0,0,8,0"/>
+                <Button Content="Save rule" Style="{StaticResource Primary}" IsDefault="True" Click="Save"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Stashwire</AssemblyName>
+    <Product>Stashwire</Product>
+    <Company>bagheeralabs</Company>
+    <Description>Desktop file organizer for Windows</Description>
+    <ApplicationIcon>DeskSort.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="DeskSort.ico"/>
+  </ItemGroup>
+</Project>
